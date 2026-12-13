@@ -1,0 +1,63 @@
+# Campus Route Finder — Project Report
+
+## 1. Introduction
+Campus Route Finder models campus buildings and facilities as a graph. Each location is a vertex and each direct walking path is an undirected edge. The graph is unweighted, meaning all edges are treated equally. The program allows a user to inspect the graph, find a minimum-edge route, explore reachable places, and identify places disconnected from a chosen source.
+
+## 2. Graph design and representation
+The project contains eight vertices: Main Gate, Library, Block 1, Block 2, Cafeteria, Auditorium, Parking, and Lab. The following undirected edges are included:
+- Main Gate — Library
+- Main Gate — Parking
+- Library — Block 1
+- Library — Cafeteria
+- Block 1 — Block 2
+- Block 1 — Auditorium
+- Block 2 — Cafeteria
+- Cafeteria — Auditorium
+
+Lab is intentionally isolated to demonstrate a disconnected component.
+
+The primary representation is an adjacency list (`vector<vector<int>>`). Each vertex stores a list of its neighbours. An adjacency matrix is also displayed optionally for comparison.
+
+## 3. Algorithms
+### Breadth-First Search (BFS)
+BFS uses a queue and visits vertices level by level. It marks a vertex visited when it is enqueued, preventing repeated insertion. A `parent` array stores the predecessor of each discovered vertex. Once the destination is reached, following parent links backwards and reversing the sequence reconstructs the route. In an unweighted graph, BFS finds a path with the minimum number of edges.
+
+### Depth-First Search (DFS)
+DFS uses an explicit stack. It explores one branch as far as possible before backtracking. A visited array prevents revisiting vertices. The traversal output lists every location reachable from the selected source.
+
+### Reachability and disconnected locations
+The DFS result is used to mark all vertices reachable from the selected source. Every unmarked vertex is reported as unreachable from that source. In this sample graph, Lab is unreachable from Main Gate.
+
+## 4. Complexity analysis
+Let V be the number of vertices and E the number of undirected edges.
+
+| Operation / representation | Time complexity | Space complexity |
+|---|---:|---:|
+| Build adjacency list | O(V + E) | O(V + E) |
+| BFS with adjacency list | O(V + E) | O(V) auxiliary |
+| DFS with adjacency list | O(V + E) | O(V) auxiliary |
+| Build/display adjacency matrix | O(V²) | O(V²) |
+| BFS/DFS with adjacency matrix | O(V²) | O(V) auxiliary |
+
+The adjacency list is efficient for sparse graphs because it stores only existing edges. An adjacency matrix provides O(1) edge lookup but uses O(V²) memory, even when few edges exist. BFS and DFS each use O(V) auxiliary space for visited/parent data and the queue or stack; the graph storage itself is additional.
+
+## 5. Sample outputs
+Example BFS query:
+- Source: Main Gate
+- Destination: Auditorium
+- One valid BFS route: Main Gate -> Library -> Block 1 -> Auditorium
+- Number of edges: 3
+
+Example DFS query:
+- Source: Main Gate
+- Reachable locations include Main Gate, Library, Block 1, Block 2, Cafeteria, Auditorium, and Parking. The exact traversal order follows the adjacency-list order.
+- Reachable count: 7
+
+Unreachable locations from Main Gate:
+- Lab
+
+## 6. Test cases
+Three required test cases and their expected results are documented in `TEST_CASES.md`. Run the program and compare the displayed route/reachability with those expected results.
+
+## 7. Conclusion
+The project demonstrates graph representation and traversal in a practical campus-navigation scenario. BFS is suitable for minimum-edge routes in an unweighted graph, while DFS is useful for exploring a connected region and checking reachability. For a real campus map with different path lengths, a weighted graph and Dijkstra's algorithm would be more appropriate.
