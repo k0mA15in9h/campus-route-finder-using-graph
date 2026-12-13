@@ -1,0 +1,33 @@
+# Test Cases
+
+Run the program and select the menu option shown. Location names are case-sensitive and must match the displayed names.
+
+## Test 1 — Direct route
+- Menu option: `3`
+- Source: `Main Gate`
+- Destination: `Library`
+- Expected BFS route: `Main Gate -> Library`
+- Expected number of edges: `1`
+
+## Test 2 — Multi-stop route
+- Menu option: `3`
+- Source: `Main Gate`
+- Destination: `Auditorium`
+- Expected BFS route: `Main Gate -> Library -> Block 1 -> Auditorium`
+- Expected number of edges: `3`
+- Note: There may be another equally short route in a changed graph; BFS guarantees minimum edge count, not a unique route.
+
+## Test 3 — Unreachable destination
+- Menu option: `3`
+- Source: `Main Gate`
+- Destination: `Lab`
+- Expected output: `No route exists from Main Gate to Lab.`
+
+## Test 4 — DFS reachability and disconnected location
+- Menu option: `4`, source `Main Gate`
+- Expected reachable count: `7`
+- Menu option: `5`, source `Main Gate`
+- Expected unreachable location: `Lab`
+
+## Expected vs actual
+The actual output is produced by the executable at runtime. With the supplied graph, the expected results above should match. Record the actual output from your own compiler run in your submission screenshots.
