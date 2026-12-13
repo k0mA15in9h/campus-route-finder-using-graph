@@ -1,0 +1,74 @@
+=====================================
+        CAMPUS ROUTE FINDER
+=====================================
+
+1. Show campus locations
+2. Show graph (adjacency list)
+3. Find shortest route using BFS
+4. Display reachable locations using DFS
+5. Show locations unreachable from a source
+6. Show adjacency matrix
+0. Exit
+Enter choice: 
+Graph (adjacency list):
+  Main Gate -> Library, Parking
+  Library -> Main Gate, Block 1, Cafeteria
+  Block 1 -> Library, Block 2, Auditorium
+  Block 2 -> Block 1, Cafeteria
+  Cafeteria -> Library, Block 2, Auditorium
+  Auditorium -> Block 1, Cafeteria
+  Parking -> Main Gate
+  Lab -> 
+
+1. Show campus locations
+2. Show graph (adjacency list)
+3. Find shortest route using BFS
+4. Display reachable locations using DFS
+5. Show locations unreachable from a source
+6. Show adjacency matrix
+0. Exit
+Enter choice: Enter source location (exact name): Enter destination location (exact name): 
+Shortest route (BFS): Main Gate -> Library -> Block 1 -> Auditorium
+Number of edges: 3
+
+1. Show campus locations
+2. Show graph (adjacency list)
+3. Find shortest route using BFS
+4. Display reachable locations using DFS
+5. Show locations unreachable from a source
+6. Show adjacency matrix
+0. Exit
+Enter choice: Enter source location (exact name): Enter destination location (exact name): 
+No route exists from Main Gate to Lab.
+
+1. Show campus locations
+2. Show graph (adjacency list)
+3. Find shortest route using BFS
+4. Display reachable locations using DFS
+5. Show locations unreachable from a source
+6. Show adjacency matrix
+0. Exit
+Enter choice: Enter starting location (exact name): 
+DFS reachable locations from Main Gate:
+Main Gate -> Library -> Block 1 -> Block 2 -> Cafeteria -> Auditorium -> Parking
+Reachable count: 7
+
+1. Show campus locations
+2. Show graph (adjacency list)
+3. Find shortest route using BFS
+4. Display reachable locations using DFS
+5. Show locations unreachable from a source
+6. Show adjacency matrix
+0. Exit
+Enter choice: Enter starting location (exact name): 
+Locations not reachable from Main Gate:
+  Lab
+
+1. Show campus locations
+2. Show graph (adjacency list)
+3. Find shortest route using BFS
+4. Display reachable locations using DFS
+5. Show locations unreachable from a source
+6. Show adjacency matrix
+0. Exit
+Enter choice: Thank you for using Campus Route Finder.
